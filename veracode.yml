@@ -6,7 +6,7 @@ veracode_static_scan:
     # Entering both will only execute branches_to_run
     # Leaving them both blank means this will never run
     branches_to_run:
-      - '*'
+      - default_branch 
     branches_to_exclude:
   pull_request:
     trigger: true
@@ -25,7 +25,7 @@ veracode_static_scan:
   # If break_build_invalid_policy is set to true, the build will break when the policy name is invalid.
   break_build_invalid_policy: true
   # If the break_build_on_error is set to true, the build will break if the scan failed to complete in time or with an error and the error_message will be displayed.
-  break_build_on_error: false
+  break_build_on_error: true
   error_message: "Veracode static scan faced a problem. Please contact your Veracode administrator for more information."
   # Default policy to be used if a policy isn't already assigned to the application profile.
   policy: 'BCG Master Policy Pipeline 1.0 test'
@@ -36,7 +36,7 @@ veracode_static_scan:
   # If the trigger is set to true, a scan is triggered when you create an issue containing the commands value or add a comment containing the commands value to an issue.
   # Syntax to be used - COMMANDS_VALUE [branch: BRANCH_NAME]
   issues:
-    trigger: true
+    trigger: false
     commands:
       - "Veracode Static Scan"
 
